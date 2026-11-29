@@ -60,11 +60,33 @@ const catalog = window.productosCatalogo || [];
 const productGrid = document.querySelector(".productos");
 
 function assetUrl(path) {
-	return path.split("/").map(encodeURI).join("/");
+	return encodeURI(path);
 }
 
 function formatPrice(price) {
 	return price === null ? "Consultar precio" : `$${price.toFixed(2)} USD`;
+}
+
+function fallbackImageUrl(label) {
+	const safeLabel = (label || "Imagen no disponible")
+		.replace(/[&<>"']/g, "")
+		.slice(0, 80);
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><rect width="600" height="600" fill="#f3eff5"/><rect x="80" y="80" width="440" height="440" rx="24" fill="#fff" stroke="#d8cbd8" stroke-width="4"/><path d="M190 390l70-75 55 58 45-48 50 65H190z" fill="#d84fc3" opacity=".35"/><circle cx="245" cy="245" r="38" fill="#d84fc3" opacity=".25"/><text x="300" y="485" text-anchor="middle" fill="#6b5669" font-family="Arial" font-size="20">${safeLabel}</text></svg>`;
+	return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
+function bindImageFallback(image, images, label) {
+	let attempted = 0;
+	const alternatives = [...new Set((images || []).map(assetUrl))];
+	image.addEventListener("error", () => {
+		if (attempted < alternatives.length) {
+			image.src = alternatives[attempted++];
+			return;
+		}
+		image.onerror = null;
+		image.classList.add("imagen-no-disponible");
+		image.src = fallbackImageUrl(label);
+	});
 }
 
 const cartStorageKey = "ris-cart";
@@ -158,6 +180,7 @@ function renderCart() {
 		image.className = "carrito-item-imagen";
 		image.src = assetUrl(item.product.images[0]);
 		image.alt = "";
+		bindImageFallback(image, item.product.images, item.product.name);
 		const body = document.createElement("div");
 		body.className = "carrito-item-cuerpo";
 		const name = document.createElement("a");
@@ -251,11 +274,13 @@ function createProductCard(product) {
 	primaryImage.src = assetUrl(product.images[0]);
 	primaryImage.alt = product.name;
 	primaryImage.loading = "eager";
+	bindImageFallback(primaryImage, product.images, product.name);
 	const secondaryImage = document.createElement("img");
 	secondaryImage.src = assetUrl(product.images[1] || product.images[0]);
 	secondaryImage.alt = "";
 	secondaryImage.className = "producto-foto-secundaria";
 	secondaryImage.loading = "eager";
+	bindImageFallback(secondaryImage, product.images, product.name);
 	imageFrame.append(primaryImage, secondaryImage);
 
 	const title = document.createElement("h2");
@@ -281,9 +306,12 @@ const bestSellerIds = [
 const productCategories = {
 	"cable-carga-rapida": "accesorios",
 	"kit-carga-rapida-240w": "accesorios",
+	"arrancador-multifuncion-rjld": "accesorios",
 	"gamepad-d11": "gaming",
+	"gamepad-d7-stretch": "gaming",
 	"gamepad-ab01": "gaming",
 	"lampara-pizarra-led": "smart-home",
+	"tira-led-tv-rgbic": "smart-home",
 	"soporte-magnetico-dual": "accesorios",
 	"soporte-pro-360": "accesorios",
 	"soporte-portatil-nogal": "accesorios",
@@ -300,7 +328,8 @@ const usefulTechnologyIds = [
 	"consola-game-stick-m8",
 	"lampara-g-grande",
 	"lampara-g-mini",
-	"lampara-pizarra-led"
+	"lampara-pizarra-led",
+	"tira-led-tv-rgbic"
 ];
 const usefulTechnologyGrid = document.querySelector(".productos-tecnologia-util");
 const bestSellerGrid = document.querySelector(".productos-mas-vendidos");
@@ -373,6 +402,7 @@ if (detailRoot) {
 		const next = detailRoot.querySelector(".detalle-siguiente");
 		const addButton = detailRoot.querySelector(".agregar-carrito");
 		let activeImage = 0;
+		bindImageFallback(mainImage, product.images, product.name);
 
 		title.textContent = product.name;
 		price.textContent = formatPrice(product.price);
@@ -398,6 +428,7 @@ if (detailRoot) {
 			image.src = assetUrl(imagePath);
 			image.alt = "";
 			image.loading = "eager";
+			bindImageFallback(image, product.images, product.name);
 			button.append(image);
 			button.addEventListener("click", () => showImage(index));
 			thumbnails.append(button);
@@ -444,6 +475,7 @@ if (checkoutSummary) {
 		const image = document.createElement("img");
 		image.src = assetUrl(item.product.images[0]);
 		image.alt = "";
+		bindImageFallback(image, item.product.images, item.product.name);
 		const detail = document.createElement("div");
 		detail.className = "pago-item-detalle";
 		const name = document.createElement("strong");

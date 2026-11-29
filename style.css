@@ -772,6 +772,11 @@
   object-fit: contain;
 }
 
+img.imagen-no-disponible {
+  object-fit: contain;
+  background: #f3eff5;
+}
+
 .producto-foto .producto-foto-secundaria {
   display: none;
 }
