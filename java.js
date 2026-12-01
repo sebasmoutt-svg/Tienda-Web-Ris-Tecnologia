@@ -335,7 +335,7 @@ const usefulTechnologyGrid = document.querySelector(".productos-tecnologia-util"
 const bestSellerGrid = document.querySelector(".productos-mas-vendidos");
 
 if (productGrid) {
-	catalog.forEach((product) => productGrid.append(createProductCard(product)));
+	[...catalog].reverse().forEach((product) => productGrid.append(createProductCard(product)));
 	usefulTechnologyIds.forEach((id) => {
 		const product = catalog.find((item) => item.id === id);
 		if (product) usefulTechnologyGrid?.append(createProductCard(product));
