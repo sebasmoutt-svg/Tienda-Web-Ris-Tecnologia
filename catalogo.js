@@ -90,10 +90,10 @@ window.productosCatalogo = [
 		name: "Tira LED TV 45 a 75 pulgadas RGBIC con cámara",
 		price: 50,
 		images: [
+			"productos/led/led4.jpg",
 			"productos/led/led1.jpg",
 			"productos/led/led2.jpg",
 			"productos/led/led3.jpg",
-			"productos/led/led4.jpg",
 			"productos/led/led5.jpg"
 		],
 		description: "Tira LED RGBIC para televisores planos de 45 a 75 pulgadas. Sincroniza los colores con la imagen del TV y el ritmo de la música para una experiencia visual envolvente.\n\nCARACTERÍSTICAS PRINCIPALES:\n- Compatibilidad: diseñada para televisores de 45 a 75 pulgadas, con una longitud total de 5 metros.\n- Sincronización inteligente: reacciona en tiempo real a la imagen del TV y al ritmo de la música.\n- Múltiples modos de control: aplicación móvil por Bluetooth, control remoto incluido y comandos de voz.\n- Alta calidad visual: índice de reproducción cromática Ra 90 para colores más fieles y menor fatiga visual al ver TV a oscuras.\n- Larga durabilidad: vida útil estimada de 50.000 horas.\n\nESPECIFICACIONES TÉCNICAS:\n- Longitud de tira: 5 metros, con 30 LEDs por metro.\n- Tipo de luz: RGBIC inteligente.\n- Conectividad: Bluetooth y aplicación móvil.\n- Alimentación: USB 5V / DC 24V.\n- Uso: residencial e interior.\n\nCONTENIDO DEL PAQUETE:\n- 1x Tira LED RGBIC de 5 metros\n- 1x Cámara sensora de color\n- 1x Caja controladora\n- 1x Control remoto\n- 1x Cable o fuente de alimentación\n- 1x Manual de instalación"
